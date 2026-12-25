@@ -14,10 +14,9 @@ public class SubscriptionController {
     public SubscriptionController(SubscriptionService subscriptionService){
         this.subscriptionService=subscriptionService;
     }
-
     @GetMapping
-    public List<Subscription> getAll(){
-        return subscriptionService.findAll();
+    public List<Subscription> all(@RequestParam Long userId) {
+        return subscriptionService.findAll(userId);
     }
 
     @GetMapping("/{id}")
@@ -27,8 +26,8 @@ public class SubscriptionController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Subscription create(@Valid @RequestBody Subscription s){
-        return subscriptionService.create(s);
+    public Subscription create(@Valid @RequestBody Subscription s, @RequestParam Long userId) {
+        return subscriptionService.create(s, userId);
     }
 
     @PutMapping("/{id}")

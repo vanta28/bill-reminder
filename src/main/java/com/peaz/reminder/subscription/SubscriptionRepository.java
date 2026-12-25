@@ -8,4 +8,5 @@ import java.util.List;
 @Repository
 public interface SubscriptionRepository extends JpaRepository<Subscription,Long> {
     List<Subscription> findByActiveTrue();
+    List<Subscription> findByUser_IdAndActiveTrue(Long userId);
 }

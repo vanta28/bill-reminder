@@ -3,6 +3,8 @@ package com.peaz.reminder.subscription;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import org.springframework.web.bind.annotation.PostMapping;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.peaz.reminder.user.User;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -43,6 +45,15 @@ public class Subscription {
     private boolean active;
 
     private Instant createdAt=Instant.now();
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
+    public Long getUserId() { return user.getId(); }
 
     public Long getId() {
         return id;

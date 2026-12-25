@@ -1,5 +1,6 @@
 package com.peaz.reminder.subscription;
 
+import com.peaz.reminder.user.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -11,21 +12,23 @@ import java.util.Optional;
 public class SubscriptionService {
 
     private SubscriptionRepository subscriptionRepository;
+    private final UserService userService;
 
-    public SubscriptionService(SubscriptionRepository subscriptionRepository){
+    public SubscriptionService(SubscriptionRepository subscriptionRepository,UserService userService){
         this.subscriptionRepository=subscriptionRepository;
+        this.userService=userService;
     }
 
-    public List<Subscription> findAll(){
-        return subscriptionRepository.findByActiveTrue();
+    public List<Subscription> findAll(Long userId) {
+        return subscriptionRepository.findByUser_IdAndActiveTrue(userId);
     }
-
     public Subscription findById(Long id){
         return subscriptionRepository.findById(id)
                 .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Subscription not found"));
     }
 
-    public Subscription create(Subscription s){
+    public Subscription create(Subscription s, Long userId) {
+        s.setUser(userService.findById(userId));
         s.setActive(true);
         s.setCurrency(s.getCurrency().toUpperCase());
         s.setAnchorDay(s.getNextDueDate().getDayOfMonth());
@@ -49,6 +52,8 @@ public class SubscriptionService {
         s.setActive(false);
         subscriptionRepository.save(s);
     }
+
+
 
 
 
