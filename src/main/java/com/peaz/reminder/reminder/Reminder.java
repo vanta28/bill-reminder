@@ -29,6 +29,8 @@ public class Reminder {
 
     private Instant sentAt;
 
+    public static final int MAX_ATTEMPTS = 3;
+
     protected Reminder() {
     }
 
@@ -44,6 +46,9 @@ public class Reminder {
 
     public void recordFailure() {
         this.attempts++;
+        if (this.attempts >= MAX_ATTEMPTS) {
+            this.status = ReminderStatus.FAILED;
+        }
     }
 
     public Long getId() { return id; }

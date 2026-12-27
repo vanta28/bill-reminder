@@ -42,7 +42,7 @@ public class Subscription {
     @Min(0)
     private int remindDaysBefore=3;
 
-    private boolean active;
+    private boolean active=true;
 
     private Instant createdAt=Instant.now();
 
