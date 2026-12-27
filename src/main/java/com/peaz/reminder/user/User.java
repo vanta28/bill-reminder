@@ -15,7 +15,7 @@ public class User {
     @Column(unique = true, nullable = false)
     private Long telegramChatId;
 
-    @Column(nullable = false)
+    @Column(name = "timezone", nullable = false)
     private String timeZone;
 
     private Instant createdAt=Instant.now();
